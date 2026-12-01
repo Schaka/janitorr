@@ -6,7 +6,7 @@
 
 ### Inspiration
 
-This application is heavily inspired by (but not a fork of) [Maintainerr](https://github.com/jorenn92/Maintainerr).
+This application is heavily inspired by (but not a fork of) [Maintainerr](https://github.com/Maintainerr/Maintainerr).
 If you're within the Plex ecosystem, want an easy to use GUI and more sophisticated functionality, you're better off using it instead.
 
 ### Warning

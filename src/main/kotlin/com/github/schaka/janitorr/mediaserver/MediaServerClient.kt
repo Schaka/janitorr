@@ -33,10 +33,11 @@ interface MediaServerClient {
     @RequestLine("GET /Library/MediaFolders")
     fun getAllItems(): ItemPage<MediaFolderItem>
 
-    @RequestLine("GET /Items?limit=10000&includeItemTypes=Series&parentId={parentId}&fields=Path,ProviderIds&Recursive=true")
+    // CollapseBoxSetItems=false: Jellyfin 12 otherwise folds items that belong to a collection into their BoxSet
+    @RequestLine("GET /Items?limit=10000&includeItemTypes=Series&parentId={parentId}&fields=Path,ProviderIds&Recursive=true&CollapseBoxSetItems=false")
     fun getAllTvShows(@Param("parentId") parentId: String): ItemPage<LibraryContent>
 
-    @RequestLine("GET /Items?limit=10000&includeItemTypes=Movie&parentId={parentId}&fields=Path,ProviderIds&Recursive=true")
+    @RequestLine("GET /Items?limit=10000&includeItemTypes=Movie&parentId={parentId}&fields=Path,ProviderIds&Recursive=true&CollapseBoxSetItems=false")
     fun getAllMovies(@Param("parentId") parentId: String): ItemPage<LibraryContent>
 
     @RequestLine("GET /Shows/{tvshow}/Seasons?fields=Path,ProviderIds")

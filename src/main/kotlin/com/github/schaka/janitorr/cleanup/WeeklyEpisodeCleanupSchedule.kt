@@ -112,12 +112,13 @@ class WeeklyEpisodeCleanupSchedule(
     private fun deleteOlderSeasons(show: SeriesPayload, latestSeason: Season) {
         if (applicationProperties.episodeDeletion.cleanOlderSeasons) {
 
-            val otherSeasons = show.seasons.filter { season -> season.seasonNumber < latestSeason.seasonNumber }
+            // Season 0 holds the specials, which are not older than any season
+            val otherSeasons = show.seasons.filter { season -> season.seasonNumber in 1..<latestSeason.seasonNumber }
 
             for (season in otherSeasons) {
                 val episodes = sonarrClient.getAllEpisodes(show.id, season.seasonNumber)
                 for (episode in episodes) {
-                    log.trace("Deleting episode ${episode.episodeNumber} of ${show.title} S${latestSeason.seasonNumber} because it's part of an older season")
+                    log.trace("Deleting episode ${episode.episodeNumber} of ${show.title} S${season.seasonNumber} because it's part of an older season")
                     if (episode.episodeFileId != null && episode.episodeFileId != 0) {
                         if (!applicationProperties.dryRun) {
                             sonarrClient.changeMonitoringStatus(MonitoringRequest(listOf(episode.id)))
